@@ -1,12 +1,13 @@
-# C4 的虛擬機
+# c6 的虛擬機
 
-C4 編譯完成後，會立刻執行編譯出來的機器碼 (中介虛擬機)，該機器碼包含以下高階指令 (透過呼叫 C 語言函數完成) :
+c6 編譯完成後，會立刻執行編譯出來的機器碼 (中介虛擬機)，該機器碼包含以下高階指令 (透過呼叫 C 語言函數完成) :
 
 ```
 指令   意義                              實作
 
 OPEN: open                              a = open((char *)sp[1], *sp);
 READ: read                              a = read(sp[2], (char *)sp[1], *sp);
+WRIT: write                             a = write(sp[2], (char *)sp[1], *sp);
 CLOS: close                             a = close(*sp);
 PRTF: printf                            t = sp + pc[1]; a = printf((char *)t[-1], t[-2], t[-3], t[-4], t[-5], t[-6]);
 MALC: malloc                            a = (int)malloc(*sp);
@@ -15,9 +16,9 @@ MSET: memset                            a = (int)memset((char *)sp[2], sp[1], *s
 MCMP: memcmp                            a = memcmp((char *)sp[2], (char *)sp[1], *sp);
 ```
 
-透過這些高階指令， c4 就不需要自行處理《記憶體、輸出入、檔案》等事項，而是將這些工作轉交 C 語言函式庫來處理。
+透過這些高階指令， c6 就不需要自行處理《記憶體、輸出入、檔案》等事項，而是將這些工作轉交 C 語言函式庫來處理。
 
-C4 的虛擬機是一種堆疊機，包含累積器 a, 堆疊暫存器 sp, 框架暫存器 bp 。其中所有 +-*/ 等運算幾乎都是對 a 進行的，而 bp 則可被用來存取區域變數。
+c6 的虛擬機是一種堆疊機，包含累積器 a, 堆疊暫存器 sp, 框架暫存器 bp 。其中所有 +-*/ 等運算幾乎都是對 a 進行的，而 bp 則可被用來存取區域變數。
 
 該堆疊機除了上述的高階指令外，還包含以下機器指令：
 
@@ -25,8 +26,9 @@ C4 的虛擬機是一種堆疊機，包含累積器 a, 堆疊暫存器 sp, 框�
 指令   意義                                                    實作
 
 LEA : load local address 載入區域變數                          a = (int)(bp + *pc++); 
-IMM : load global address or immediate 載入全域變數或立即值     a = *pc++;
-JMP : jump               躍躍指令                              pc = (int *)*pc;
+IMM : load immediate 載入全域變數或立即值                       a = *pc++;
+ADDR: load global address 載入位址                             a = *pc++;
+JMP : jump               跳躍指令                              pc = (int *)*pc;
 JSR : jump to subroutine 跳到副程式                            *--sp = (int)(pc + 1); pc = (int *)*pc;
 BZ  : branch if zero     if (a==0) goto m[pc]                 pc = a ? pc + 1 : (int *)*pc;
 BNZ : branch if not zero if (a!=0) goto m[pc]                 pc = a ? (int *)*pc : pc + 1;
