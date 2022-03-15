@@ -2,7 +2,7 @@
 
 c6 編譯器是陳鍾誠修改自 c4 的衍生作品。
 
-[c4](https://github.com/rswier/c4) 是 [Robert Swierczek](https://github.com/rswier/) 寫的一個小型 C 語言編譯器，全部 527 行的原始碼都在 [c4.c](https://github.com//rswier/c4.c) 裏 。
+[c4](https://github.com/rswier/c4) 是 [Robert Swierczek](https://github.com/rswier/) 寫的一個小型 C 語言編譯器，全部 527 行的原始碼都在 [c4.c](https://github.com/rswier/c4/blob/master/c4.c) 裏 。
 
 c4 編譯完成後，會產生一種《堆疊機機器碼》放在記憶體內，然後 [虛擬機](vm) 會立刻執行該機器碼。
 
