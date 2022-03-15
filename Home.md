@@ -1,6 +1,6 @@
 # 簡介 -- c6 編譯器 
 
-c6 編譯器是陳鍾誠修改自 c4 的衍生作品。
+[c6 編譯器](https://github.com/ccc-c/c6/) 是陳鍾誠修改自 [c4](https://github.com/rswier/c4) 的衍生作品。
 
 [c4](https://github.com/rswier/c4) 是 [Robert Swierczek](https://github.com/rswier/) 寫的一個小型 C 語言編譯器，全部 527 行的原始碼都在 [c4.c](https://github.com/rswier/c4/blob/master/c4.c) 裏 。
 
