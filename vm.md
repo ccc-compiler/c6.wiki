@@ -25,9 +25,9 @@ c6 的虛擬機是一種堆疊機，包含累積器 a, 堆疊暫存器 sp, 框�
 ```
 指令   意義                                                    實作
 
-LEA : load local address 載入區域變數                          a = (int)(bp + *pc++); 
-IMM : load immediate 載入全域變數或立即值                       a = *pc++;
-ADDR: load global address 載入位址                             a = *pc++;
+LEA : load local address 載入區域變數位址                       a = (int)(bp + *pc++); 
+IMM : load immediate 載入立即值                                a = *pc++;
+ADDR: load global address 載入位址 （通常是字串常數）             a = *pc++;
 JMP : jump               跳躍指令                              pc = (int *)*pc;
 JSR : jump to subroutine 跳到副程式                            *--sp = (int)(pc + 1); pc = (int *)*pc;
 BZ  : branch if zero     if (a==0) goto m[pc]                 pc = a ? pc + 1 : (int *)*pc;
